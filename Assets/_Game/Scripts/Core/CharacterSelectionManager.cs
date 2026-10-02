@@ -54,25 +54,26 @@ public class CharacterSelectionManager : MonoBehaviour
 
     }
 
-    private void Start()
-    {
-        Debug.Log("=== CHARACTER SELECTION TEST ===");
+    //private void Start()
+    //{
+    //    Debug.Log("=== CHARACTER SELECTION TEST ===");
 
-        Debug.Log("Lawyer available: " + IsAvailable(CharacterType.Lawyer));
-        Debug.Log("Chief available: " + IsAvailable(CharacterType.Chief));
-        Debug.Log("Actress available: " + IsAvailable(CharacterType.Actress));
+    //    Debug.Log("Lawyer available: " + IsAvailable(CharacterType.Lawyer));
+    //    Debug.Log("Chief available: " + IsAvailable(CharacterType.Chief));
+    //    Debug.Log("Actress available: " + IsAvailable(CharacterType.Actress));
 
-        SelectCharacter(CharacterType.Lawyer);
+    //    SelectCharacter(CharacterType.Lawyer);
 
-        Debug.Log("Current Character: " + State.currentCharacter);
+    //    Debug.Log("Current Character: " + State.currentCharacter);
 
-        Debug.Log("Lawyer available after selection: "
-            + IsAvailable(CharacterType.Lawyer));
+    //    Debug.Log("Lawyer available after selection: "
+    //        + IsAvailable(CharacterType.Lawyer));
 
-        Debug.Log("Chief available after selection: "
-            + IsAvailable(CharacterType.Chief));
+    //    Debug.Log("Chief available after selection: "
+    //        + IsAvailable(CharacterType.Chief));
 
-        Debug.Log("Actress available after selection: "
-            + IsAvailable(CharacterType.Actress));
-    }
+    //    Debug.Log("Actress available after selection: "
+    //        + IsAvailable(CharacterType.Actress));
+    //}
+
 }
