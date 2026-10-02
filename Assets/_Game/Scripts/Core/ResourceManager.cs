@@ -49,7 +49,7 @@ public class ResourceManager : MonoBehaviour
     // TIME
     public void AddTime(int minutes)
     {
-        State.currentTimeMinutes += minutes;
+        GameManager.Instance.GetComponent<TimeManager>().AdvanceTime(minutes);
     }
 
 }
