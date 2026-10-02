@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class DialogueManager : MonoBehaviour
 {
     public DialogueUI dialogueUI;
 
