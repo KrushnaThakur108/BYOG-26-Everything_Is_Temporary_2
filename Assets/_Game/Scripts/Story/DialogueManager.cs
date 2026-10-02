@@ -3,6 +3,7 @@ using UnityEngine;
 public class DialogueManager : MonoBehaviour
 {
     public DialogueUI dialogueUI;
+    public PortraitManager portraitManager;
 
     private DialogueLine[] currentDialogue;
     private int currentIndex;
@@ -36,12 +37,34 @@ public class DialogueManager : MonoBehaviour
 
     private void ShowCurrentLine()
     {
-        dialogueUI.ShowDialogue(currentDialogue[currentIndex]);
+        DialogueLine line = currentDialogue[currentIndex];
+
+        dialogueUI.ShowDialogue(line);
+
+        // Narrator has no portrait.
+        if (line.speaker == "Narrator")
+        {
+            return;
+        }
+
+        Debug.Log(
+            "Portrait needed for: " +
+            line.speaker +
+            " | Expression: " +
+            line.expression +
+            " | Position: " +
+            line.position
+        );
     }
 
     private void EndDialogue()
     {
         dialogueUI.ClearDialogue();
+
+        if (portraitManager != null)
+        {
+            portraitManager.HideAllPortraits();
+        }
 
         currentDialogue = null;
         currentIndex = 0;
