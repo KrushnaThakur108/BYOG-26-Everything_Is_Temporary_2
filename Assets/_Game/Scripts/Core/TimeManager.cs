@@ -5,7 +5,7 @@ public class TimeManager : MonoBehaviour
     public GameState State => GameManager.Instance.State;
 
 
-    //private void Start()
+    //private void Start ()
     //{
     //    Debug.Log("Current Game Time: " + GetFormattedTime());
 

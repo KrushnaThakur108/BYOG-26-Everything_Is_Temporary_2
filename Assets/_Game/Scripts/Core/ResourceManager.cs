@@ -52,7 +52,7 @@ public class ResourceManager : MonoBehaviour
         GameManager.Instance.GetComponent<TimeManager>().AdvanceTime(minutes);
     }
 
-    //private void Start()
+    //private void Start ()
     //{
     //    Debug.Log("Starting Energy: " + State.energy);
     //    Debug.Log("Starting Carrying Gold: " + State.carryingGold);
