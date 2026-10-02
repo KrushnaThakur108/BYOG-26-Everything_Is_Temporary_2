@@ -5,18 +5,18 @@ public class TimeManager : MonoBehaviour
     public GameState State => GameManager.Instance.State;
 
 
-    private void Start()
-    {
-        Debug.Log("Current Game Time: " + GetFormattedTime());
+    //private void Start()
+    //{
+    //    Debug.Log("Current Game Time: " + GetFormattedTime());
 
-        AdvanceTime(30);
+    //    AdvanceTime(30);
 
-        Debug.Log("After 30 Minutes: " + GetFormattedTime());
+    //    Debug.Log("After 30 Minutes: " + GetFormattedTime());
 
-        AdvanceTime(60);
+    //    AdvanceTime(60);
 
-        Debug.Log("After 1 Hour: " + GetFormattedTime());
-    }
+    //    Debug.Log("After 1 Hour: " + GetFormattedTime());
+    //}
 
 
     // Current hour in 24-hour format
