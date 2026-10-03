@@ -57,21 +57,4 @@ public class DayManager : MonoBehaviour
 
     }
 
-    //private void Start ()
-    //{
-    //    State.energy = 9;
-    //    State.currentTimeMinutes = 690; // 11:30 AM
-
-    //    Debug.Log(
-    //        "Before Sleep → Day: " +
-    //        State.currentDay +
-    //        " | Time: " +
-    //        State.currentTimeMinutes +
-    //        " | Energy: " +
-    //        State.energy
-    //    );
-
-    //    SleepUntilMorning();
-    //}
-
 }
