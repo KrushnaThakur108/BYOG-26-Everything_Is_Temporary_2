@@ -2271,6 +2271,9 @@ MonoBehaviour:
   speakerTextRight: {fileID: 793641641}
   dialogueText: {fileID: 1887047828}
   dialogueBox: {fileID: 661545771}
+  leftSpeakerColor: {r: 0.14667143, g: 0.2167687, b: 0.3018868, a: 1}
+  rightSpeakerColor: {r: 0.5471698, g: 0.08517267, b: 0.25023535, a: 1}
+  narratorColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!114 &661545774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2284,7 +2287,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 0, a: 0.36862746}
+  m_Color: {r: 1, g: 0.9656483, b: 0.5882353, a: 0.39215687}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2478,7 +2481,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Narrator:'
+  m_text: Narrator
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
@@ -7715,7 +7718,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Narrator:'
+  m_text: Narrator
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
