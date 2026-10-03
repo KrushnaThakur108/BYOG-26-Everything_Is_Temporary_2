@@ -41,20 +41,14 @@ public class DialogueManager : MonoBehaviour
 
         dialogueUI.ShowDialogue(line);
 
-        // Narrator has no portrait.
-        if (line.speaker == "Narrator")
+        if (line.type == DialogueType.Narration)
         {
+            portraitManager.HideAllPortraits();
             return;
         }
 
-        Debug.Log(
-            "Portrait needed for: " +
-            line.speaker +
-            " | Expression: " +
-            line.expression +
-            " | Position: " +
-            line.position
-        );
+        Debug.Log("Portrait needed for: " +line.speaker + " | Expression: " + line.expression + " | Position: " + line.position);
+
     }
 
     private void EndDialogue()
@@ -72,4 +66,39 @@ public class DialogueManager : MonoBehaviour
         Debug.Log("Dialogue finished.");
     }
 
+    // Testing temporary
+    private void Start()
+    {
+        DialogueLine[] testDialogue =
+        {
+        new DialogueLine
+        {
+            speaker = "Narrator",
+            expression = "",
+            position = PortraitPosition.Center,
+            type = DialogueType.Narration,
+            text = "By sunset, the thief had reached the road leading to Murai."
+        },
+
+        new DialogueLine
+        {
+            speaker = "Thief",
+            expression = "Neutral",
+            position = PortraitPosition.Center,
+            type = DialogueType.InternalMonologue,
+            text = "Stealing is easy."
+        },
+
+        new DialogueLine
+        {
+            speaker = "Thief",
+            expression = "Neutral",
+            position = PortraitPosition.Center,
+            type = DialogueType.InternalMonologue,
+            text = "Keeping the money is the difficult part."
+        }
+    };
+
+        StartDialogue(testDialogue);
+    }
 }

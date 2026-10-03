@@ -9,8 +9,16 @@ public class DialogueUI : MonoBehaviour
     public TMP_Text speakerText;
     public TMP_Text dialogueText;
 
+    [Header("Dialogue Box")]
+    public GameObject dialogueBox;
+
     public void ShowDialogue(DialogueLine line)
     {
+        if (dialogueBox != null)
+        {
+            dialogueBox.SetActive(true);
+        }
+
         speakerText.text = line.speaker;
         dialogueText.text = line.text;
     }
@@ -19,5 +27,10 @@ public class DialogueUI : MonoBehaviour
     {
         speakerText.text = "";
         dialogueText.text = "";
+
+        if (dialogueBox != null)
+        {
+            dialogueBox.SetActive(false);
+        }
     }
 }
