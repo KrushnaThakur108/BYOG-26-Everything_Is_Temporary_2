@@ -8,6 +8,8 @@ public class DialogueManager : MonoBehaviour
     private DialogueLine[] currentDialogue;
     private int currentIndex;
 
+    public PrologueManager prologueManager;
+
     public void StartDialogue(DialogueLine[] dialogue)
     {
         if (dialogue == null || dialogue.Length == 0)
@@ -64,6 +66,11 @@ public class DialogueManager : MonoBehaviour
         currentIndex = 0;
 
         Debug.Log("Dialogue finished.");
+
+        if (prologueManager != null)
+        {
+            prologueManager.NextScene();
+        }
     }
 
     //// Testing temporary
