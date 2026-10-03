@@ -4,6 +4,9 @@ public class PrologueManager : MonoBehaviour
 {
     public DialogueManager dialogueManager;
 
+    public CharacterSelectionUI characterSelectionUI;
+
+
     private int currentScene = 0;
 
     private void Start()
@@ -856,7 +859,14 @@ public class PrologueManager : MonoBehaviour
 
             case 5:
                 Debug.Log("Prologue complete.");
+
+                if (characterSelectionUI != null)
+                {
+                    characterSelectionUI.ShowSelection();
+                }
+
                 break;
+
         }
     }
 }
