@@ -15,6 +15,10 @@ public class CharacterSelectionUI : MonoBehaviour
     [Header("Selection Manager")]
     public CharacterSelectionManager selectionManager;
 
+    [Header("Story Managers")]
+    public LawyerStoryManager lawyerStoryManager;
+
+
     public void ShowSelection()
     {
         selectionPanel.SetActive(true);
@@ -22,25 +26,30 @@ public class CharacterSelectionUI : MonoBehaviour
         UpdateButtons();
     }
 
+
     public void HideSelection()
     {
         selectionPanel.SetActive(false);
     }
+
 
     public void SelectLawyer()
     {
         SelectCharacter(CharacterType.Lawyer);
     }
 
+
     public void SelectChief()
     {
         SelectCharacter(CharacterType.Chief);
     }
 
+
     public void SelectActress()
     {
         SelectCharacter(CharacterType.Actress);
     }
+
 
     private void SelectCharacter(CharacterType character)
     {
@@ -50,15 +59,53 @@ public class CharacterSelectionUI : MonoBehaviour
         HideSelection();
 
         Debug.Log("Player selected: " + character);
+
+
+        // Start the selected character's story.
+        switch (character)
+        {
+            case CharacterType.Lawyer:
+
+                if (lawyerStoryManager != null)
+                {
+                    lawyerStoryManager.StartStory();
+                }
+                else
+                {
+                    Debug.LogError(
+                        "LawyerStoryManager reference is missing!"
+                    );
+                }
+
+                break;
+
+
+            case CharacterType.Chief:
+
+                Debug.Log("Chief story is not implemented yet.");
+
+                break;
+
+
+            case CharacterType.Actress:
+
+                Debug.Log("Actress story is not implemented yet.");
+
+                break;
+        }
     }
+
 
     private void UpdateButtons()
     {
-        lawyerButton.interactable = selectionManager.IsAvailable(CharacterType.Lawyer);
+        lawyerButton.interactable =
+            selectionManager.IsAvailable(CharacterType.Lawyer);
 
-        chiefButton.interactable = selectionManager.IsAvailable(CharacterType.Chief);
+        chiefButton.interactable =
+            selectionManager.IsAvailable(CharacterType.Chief);
 
-        actressButton.interactable = selectionManager.IsAvailable(CharacterType.Actress);
+        actressButton.interactable =
+            selectionManager.IsAvailable(CharacterType.Actress);
     }
 
 }
