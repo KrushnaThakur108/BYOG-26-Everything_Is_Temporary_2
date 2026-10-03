@@ -39,6 +39,15 @@ public class TimeManager : MonoBehaviour
         }
     }
 
+    // Set the current time directly
+    public void SetTime(int hour, int minute)
+    {
+        hour = Mathf.Clamp(hour, 0, 23);
+        minute = Mathf.Clamp(minute, 0, 59);
+
+        State.currentTimeMinutes = (hour * 60) + minute;
+    }
+
     // Returns the time as HH:MM
     public string GetFormattedTime()
     {
