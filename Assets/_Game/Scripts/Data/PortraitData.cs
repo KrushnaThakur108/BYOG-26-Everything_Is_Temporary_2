@@ -13,9 +13,9 @@ public enum CharacterID
 }
 
 [System.Serializable]
-public class NewMonoBehaviourScript : MonoBehaviour
+public class PortraitData : MonoBehaviour
 {
     public CharacterID character;
-    public string expression;
+    public PortraitExpression expression;
     public Sprite sprite;
 }

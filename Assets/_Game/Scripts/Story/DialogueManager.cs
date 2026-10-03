@@ -66,39 +66,39 @@ public class DialogueManager : MonoBehaviour
         Debug.Log("Dialogue finished.");
     }
 
-    // Testing temporary
-    private void Start()
-    {
-        DialogueLine[] testDialogue =
-        {
-        new DialogueLine
-        {
-            speaker = "Narrator",
-            expression = "",
-            position = PortraitPosition.Center,
-            type = DialogueType.Narration,
-            text = "By sunset, the thief had reached the road leading to Murai."
-        },
+    //// Testing temporary
+    //private void Start()
+    //{
+    //    DialogueLine[] testDialogue =
+    //    {
+    //    new DialogueLine
+    //    {
+    //        speaker = "Narrator",
+    //        expression = PortraitExpression.Normal,
+    //        position = PortraitPosition.Center,
+    //        type = DialogueType.Narration,
+    //        text = "By sunset, the thief had reached the road leading to Murai."
+    //    },
 
-        new DialogueLine
-        {
-            speaker = "Thief",
-            expression = "Neutral",
-            position = PortraitPosition.Center,
-            type = DialogueType.InternalMonologue,
-            text = "Stealing is easy."
-        },
+    //    new DialogueLine
+    //    {
+    //        speaker = "Thief",
+    //        expression = PortraitExpression.Normal,
+    //        position = PortraitPosition.Center,
+    //        type = DialogueType.InternalMonologue,
+    //        text = "Stealing is easy."
+    //    },
 
-        new DialogueLine
-        {
-            speaker = "Thief",
-            expression = "Neutral",
-            position = PortraitPosition.Center,
-            type = DialogueType.InternalMonologue,
-            text = "Keeping the money is the difficult part."
-        }
-    };
+    //    new DialogueLine
+    //    {
+    //        speaker = "Thief",
+    //        expression = PortraitExpression.Normal,
+    //        position = PortraitPosition.Center,
+    //        type = DialogueType.InternalMonologue,
+    //        text = "Keeping the money is the difficult part."
+    //    }
+    //};
 
-        StartDialogue(testDialogue);
-    }
+    //    StartDialogue(testDialogue);
+    //}
 }

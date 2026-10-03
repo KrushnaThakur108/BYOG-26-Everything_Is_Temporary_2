@@ -15,12 +15,19 @@ public enum DialogueType
     Narration
 }
 
+public enum PortraitExpression
+{
+    Nervous,
+    Normal,
+    Anger
+}
 
 [System.Serializable]
 public class DialogueLine
 {
     public string speaker;
-    public string expression;
+
+    public PortraitExpression expression;
 
     public PortraitPosition position;
 
