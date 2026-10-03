@@ -3430,6 +3430,7 @@ MonoBehaviour:
     foundRoadGold: 0
     roadGoldDeposited: 0
     caseWon: 0
+  dialogueManager: {fileID: 2032299598}
 --- !u!4 &926228587
 Transform:
   m_ObjectHideFlags: 0

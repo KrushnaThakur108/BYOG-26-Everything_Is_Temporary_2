@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -10,13 +11,29 @@ public class DialogueManager : MonoBehaviour
 
     public PrologueManager prologueManager;
 
+    // Called when the current dialogue sequence finishes
+    private Action dialogueCompleteCallback;
+
     public void StartDialogue(DialogueLine[] dialogue)
+    {
+        StartDialogue(dialogue, null);
+    }
+
+    public void StartDialogue(DialogueLine[] dialogue,Action onComplete)
     {
         if (dialogue == null || dialogue.Length == 0)
             return;
 
         currentDialogue = dialogue;
         currentIndex = 0;
+
+        dialogueCompleteCallback = onComplete;
+
+        // Make sure the dialogue UI is visible
+        if (dialogueUI != null && dialogueUI.dialogueBox != null)
+        {
+            dialogueUI.dialogueBox.SetActive(true);
+        }
 
         ShowCurrentLine();
     }
@@ -49,7 +66,7 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("Portrait needed for: " +line.speaker + " | Expression: " + line.expression + " | Position: " + line.position);
+        Debug.Log("Portrait needed for: " + line.speaker + " | Expression: " + line.expression + " | Position: " + line.position);
 
     }
 
@@ -67,45 +84,24 @@ public class DialogueManager : MonoBehaviour
 
         Debug.Log("Dialogue finished.");
 
+        // Story-specific callback
+        if (dialogueCompleteCallback != null)
+        {
+            Action callback = dialogueCompleteCallback;
+
+            dialogueCompleteCallback = null;
+
+            callback.Invoke();
+
+            return;
+        }
+
+        // Existing Prologue behaviour
         if (prologueManager != null)
         {
             prologueManager.NextScene();
         }
+
     }
 
-    //// Testing temporary
-    //private void Start()
-    //{
-    //    DialogueLine[] testDialogue =
-    //    {
-    //    new DialogueLine
-    //    {
-    //        speaker = "Narrator",
-    //        expression = PortraitExpression.Normal,
-    //        position = PortraitPosition.Center,
-    //        type = DialogueType.Narration,
-    //        text = "By sunset, the thief had reached the road leading to Murai."
-    //    },
-
-    //    new DialogueLine
-    //    {
-    //        speaker = "Thief",
-    //        expression = PortraitExpression.Normal,
-    //        position = PortraitPosition.Center,
-    //        type = DialogueType.InternalMonologue,
-    //        text = "Stealing is easy."
-    //    },
-
-    //    new DialogueLine
-    //    {
-    //        speaker = "Thief",
-    //        expression = PortraitExpression.Normal,
-    //        position = PortraitPosition.Center,
-    //        type = DialogueType.InternalMonologue,
-    //        text = "Keeping the money is the difficult part."
-    //    }
-    //};
-
-    //    StartDialogue(testDialogue);
-    //}
 }
