@@ -4781,6 +4781,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 894822543}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1022287073
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1022287075}
+  - component: {fileID: 1022287074}
+  m_Layer: 0
+  m_Name: FinalStoryManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1022287074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022287073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b562f96470495c4abb197bce31843a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinalStoryManager
+  dialogueManager: {fileID: 2032299598}
+  choiceManager: {fileID: 1291470975}
+--- !u!4 &1022287075
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022287073}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 90.80802, y: 7.43075, z: 52.28229}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1023156254
 GameObject:
   m_ObjectHideFlags: 0
@@ -7269,7 +7315,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.052216463, y: 0.79395676, z: -0.066230744, w: 0.6020961}
   m_LocalPosition: {x: -285.71548, y: 3.90998, z: 610.59717}
-  m_LocalScale: {x: 0.07999999, y: 0.08, z: 0.07999999}
+  m_LocalScale: {x: 0.06, y: 0.06, z: 0.06}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1059178367}
@@ -10045,6 +10091,7 @@ MonoBehaviour:
   choiceManager: {fileID: 1291470975}
   timeManager: {fileID: 2032299594}
   dayManager: {fileID: 2032299595}
+  finalStoryManager: {fileID: 1022287074}
 --- !u!4 &2016860201
 Transform:
   m_ObjectHideFlags: 0
@@ -11923,3 +11970,4 @@ SceneRoots:
   - {fileID: 1291470976}
   - {fileID: 753954513}
   - {fileID: 2016860201}
+  - {fileID: 1022287075}

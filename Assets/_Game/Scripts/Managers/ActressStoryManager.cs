@@ -15,6 +15,10 @@ public class ActressStoryManager : MonoBehaviour
     [SerializeField] private TimeManager timeManager;
     [SerializeField] private DayManager dayManager;
 
+    [Header("Final Story")]
+
+    [SerializeField] private FinalStoryManager finalStoryManager;
+
 
     // ACTRESS STORY STATE
 
@@ -3185,34 +3189,26 @@ public class ActressStoryManager : MonoBehaviour
     private void EndActressDay()
     {
         Debug.Log(
-            "=== ACTRESS STORY COMPLETE ==="
-        );
+        "=== ACTRESS STORY COMPLETE ==="
+    );
 
 
-        if (dayManager != null)
+        if (finalStoryManager != null)
         {
-            dayManager.SleepUntilMorning();
+            finalStoryManager.StartStory();
         }
         else
         {
             Debug.LogError(
-                "DayManager reference is missing!"
+                "FinalStoryManager reference is missing!"
             );
         }
 
 
         Debug.Log(
-            "After Actress Day | Day: " +
-            State.currentDay +
-            " | Energy: " +
-            State.energy +
-            " | Deposited Gold: " +
-            State.depositedGold +
-            " | Carrying Gold: " +
-            State.carryingGold
+            "Final Story Started."
         );
     }
-
 
 
 
@@ -3223,6 +3219,5 @@ public class ActressStoryManager : MonoBehaviour
     {
         StartStory();
     }
-
 
 }
