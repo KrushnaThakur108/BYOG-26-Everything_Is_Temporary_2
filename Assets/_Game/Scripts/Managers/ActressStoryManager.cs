@@ -565,6 +565,8 @@ public class ActressStoryManager : MonoBehaviour
 
     private void StartBreakfastChoice()
     {
+        Debug.Log("=== BREAKFAST CHOICE STARTED ===");
+
         DialogueLine[] scene =
         {
             Narration(
@@ -3168,11 +3170,8 @@ public class ActressStoryManager : MonoBehaviour
 
             Narration(
                 "He had tried to bring a little happiness into Nyameru Shoujo's life."
-            ),
-
-            Narration(
-                "DAY 3 COMPLETE."
             )
+
         };
 
 
@@ -3219,13 +3218,11 @@ public class ActressStoryManager : MonoBehaviour
 
     // TESTING
 
-
     [ContextMenu("TEST - Start Actress Story")]
     private void TestStartActressStory()
     {
         StartStory();
     }
-
 
 
 }

@@ -21,7 +21,7 @@ public class CharacterSelectionUI : MonoBehaviour
     [Header("Story Managers")]
     public LawyerStoryManager lawyerStoryManager;
     public ChiefStoryManager chiefStoryManager;
-
+    public ActressStoryManager actressStoryManager;
 
     public void ShowSelection()
     {
@@ -103,9 +103,16 @@ public class CharacterSelectionUI : MonoBehaviour
 
             case CharacterType.Actress:
 
-                Debug.Log(
-                    "Actress story is not implemented yet."
-                );
+                if (actressStoryManager != null)
+                {
+                    actressStoryManager.StartStory();
+                }
+                else
+                {
+                    Debug.LogError(
+                        "ActressStoryManager reference is missing!"
+                    );
+                }
 
                 break;
         }
