@@ -7,16 +7,20 @@ public class CharacterSelectionUI : MonoBehaviour
     [Header("Selection Panel")]
     public GameObject selectionPanel;
 
+
     [Header("Buttons")]
     public Button lawyerButton;
     public Button chiefButton;
     public Button actressButton;
 
+
     [Header("Selection Manager")]
     public CharacterSelectionManager selectionManager;
 
+
     [Header("Story Managers")]
     public LawyerStoryManager lawyerStoryManager;
+    public ChiefStoryManager chiefStoryManager;
 
 
     public void ShowSelection()
@@ -56,12 +60,13 @@ public class CharacterSelectionUI : MonoBehaviour
         if (!selectionManager.SelectCharacter(character))
             return;
 
+
         HideSelection();
 
         Debug.Log("Player selected: " + character);
 
 
-        // Start the selected character's story.
+        // Start the story for the selected character.
         switch (character)
         {
             case CharacterType.Lawyer:
@@ -82,14 +87,25 @@ public class CharacterSelectionUI : MonoBehaviour
 
             case CharacterType.Chief:
 
-                Debug.Log("Chief story is not implemented yet.");
+                if (chiefStoryManager != null)
+                {
+                    chiefStoryManager.StartStory();
+                }
+                else
+                {
+                    Debug.LogError(
+                        "ChiefStoryManager reference is missing!"
+                    );
+                }
 
                 break;
 
 
             case CharacterType.Actress:
 
-                Debug.Log("Actress story is not implemented yet.");
+                Debug.Log(
+                    "Actress story is not implemented yet."
+                );
 
                 break;
         }
@@ -107,5 +123,4 @@ public class CharacterSelectionUI : MonoBehaviour
         actressButton.interactable =
             selectionManager.IsAvailable(CharacterType.Actress);
     }
-
 }

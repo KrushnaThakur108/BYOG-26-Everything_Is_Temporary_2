@@ -16,8 +16,7 @@ public class LawyerStoryManager : MonoBehaviour
     [SerializeField] private DayManager dayManager;
 
 
- 
-    // UNITY
+
 
 
     private void Awake()
