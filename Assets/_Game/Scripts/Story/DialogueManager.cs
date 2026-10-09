@@ -66,7 +66,10 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        Debug.Log("Portrait needed for: " + line.speaker + " | Expression: " + line.expression + " | Position: " + line.position);
+        portraitManager.ShowPortrait(
+            line.speaker,
+            line.position
+        );
 
     }
 
