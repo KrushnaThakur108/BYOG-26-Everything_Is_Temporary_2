@@ -20,7 +20,7 @@ The project is currently under development, with one complete playable storyline
 - Story progression and scene management.
 - Custom in-engine art and visual presentation.
 
-## 🛠️ Development & Technologies
+## Development & Technologies
 
 | Category | Technology |
 |---|---|
@@ -43,7 +43,7 @@ I independently handled:
 
 I also received narrative design assistance from a designer, who contributed feedback and creative direction to the storytelling process.
 
-## 📸 Screenshots
+## Screenshots
 
 *Screenshots showcasing the gameplay, environments, and user interface will be added here.*
 <img width="2557" height="1237" alt="Screenshot 2026-10-04 174542" src="https://github.com/user-attachments/assets/05931c14-2b01-4eb7-a7ef-007a84f49f2c" />
